@@ -44,3 +44,10 @@ header produced by a lenient peer, for example one containing a bare `%`, will
 raise rather than round-trip. Version `ff` of traceparent is reserved by the
 spec and is rejected on both parse and format; unknown non-`ff` versions are
 accepted and preserved so a forward-compatible proxy does not downgrade them.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
